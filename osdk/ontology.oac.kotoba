@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-motion
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.gftdmotionactor.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-motion")
+  (:iri-base "https://itonami.cloud/ns/gftd-motion-actor#")
+
+  (class :gftd-motion-actor/PersonaProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:gftd-motion-actor/DomainGovernedArtifact])
+    (:primary-key :gftd-motion-actor/entityId)
+    (:required [:gftd-motion-actor/entityId :gftd-motion-actor/personaName :gftd-motion-actor/personaRole :gftd-motion-actor/aestheticPriority :gftd-motion-actor/isActive])
+    (:invariant "Every motion clip must pass through at least one tournament round before reaching governor evaluation; no clip bypasses sealed-intelligence")
+    (:meaning "Evaluation orchestrator that runs co-scientist tournaments to score motion clips against persona-fit criteria before governor containment."))
+
+  (class :gftd-motion-actor/MotionClip
+    (:extends [:kotoba/Resource])
+    (:implements [:gftd-motion-actor/DomainGovernedArtifact])
+    (:primary-key :gftd-motion-actor/entityId)
+    (:required [:gftd-motion-actor/entityId :gftd-motion-actor/clipId :gftd-motion-actor/sourceAssetPath :gftd-motion-actor/generationSeed :gftd-motion-actor/personaFitScore :gftd-motion-actor/isApproved :gftd-motion-actor/generatedAt])
+    (:invariant "No motion clip may be marked approved unless all active governor policies evaluate to 'pass' for that clip's generation context.")
+    (:meaning "Containment authority that enforces governor policies on generation jobs and motion clips, ensuring sealed-intelligence outputs remain withi"))
+
+  (class :gftd-motion-actor/GenerationJob
+    (:extends [:kotoba/Resource])
+    (:implements [:gftd-motion-actor/DomainGovernedArtifact])
+    (:primary-key :gftd-motion-actor/entityId)
+    (:required [:gftd-motion-actor/entityId :gftd-motion-actor/jobId :gftd-motion-actor/status :gftd-motion-actor/budgetTokens :gftd-motion-actor/leaseExpiry :gftd-motion-actor/retryCount :gftd-motion-actor/submittedAt])
+    (:invariant "Every generation job must hold a valid lease; expired leases trigger automatic retry with incremented retryCount up to the configured maximu")
+    (:meaning "Lease/tick/budget loop that drives async murakumo generation jobs, replacing StateGraph interrupts for minutes-scale workloads."))
+
+  (class :gftd-motion-actor/LedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:gftd-motion-actor/DomainGovernedArtifact])
+    (:primary-key :gftd-motion-actor/entityId)
+    (:required [:gftd-motion-actor/entityId :gftd-motion-actor/entryId :gftd-motion-actor/eventType :gftd-motion-actor/actorIdentity :gftd-motion-actor/payloadHash :gftd-motion-actor/recordedAt])
+    (:invariant "Ledger entries are strictly append-only; no entry may be modified or deleted after recording, and payloadHash must match the canonical paylo")
+    (:meaning "Immutable audit trail recording all governance decisions, approvals, rejections, and state transitions with payload integrity hashing."))
+
+  (class :gftd-motion-actor/GovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:gftd-motion-actor/DomainGovernedArtifact])
+    (:primary-key :gftd-motion-actor/entityId)
+    (:required [:gftd-motion-actor/entityId :gftd-motion-actor/policyId :gftd-motion-actor/ruleExpression :gftd-motion-actor/enforcementLevel :gftd-motion-actor/isActive :gftd-motion-actor/lastEvaluatedAt])
+    (:invariant "Generation jobs must reference exactly one active PersonaProfile; a job with no persona binding is rejected at submission.")
+    (:meaning "Kotoba S-form constraint that encodes persona aesthetic priorities into the generation gene pool, ensuring bodily conviction over raw data."))
+
+  (class :gftd-motion-actor/SiblingActor
+    (:extends [:kotoba/Resource])
+    (:implements [:gftd-motion-actor/DomainGovernedArtifact])
+    (:primary-key :gftd-motion-actor/entityId)
+    (:required [:gftd-motion-actor/entityId :gftd-motion-actor/actorName :gftd-motion-actor/modality :gftd-motion-actor/adrReference :gftd-motion-actor/isActive :gftd-motion-actor/registeredAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A peer actor in the gftdcojp multi-modality asset pipeline (e.g. gftd-illust-actor, gftd-audio-actor) that shares the containment pattern."))
+
+  (relation :gftd-motion-actor/personaGuidesClip
+    (:from :gftd-motion-actor/PersonaProfile)
+    (:to :gftd-motion-actor/MotionClip)
+    (:foreign-key :gftd-motion-actor/entityId))
+
+  (relation :gftd-motion-actor/jobProducesClip
+    (:from :gftd-motion-actor/GenerationJob)
+    (:to :gftd-motion-actor/MotionClip)
+    (:foreign-key :gftd-motion-actor/entityId))
+
+  (relation :gftd-motion-actor/policyGovernsJob
+    (:from :gftd-motion-actor/GovernorPolicy)
+    (:to :gftd-motion-actor/GenerationJob)
+    (:foreign-key :gftd-motion-actor/entityId))
+
+  (relation :gftd-motion-actor/ledgerRecordsEntry
+    (:from :gftd-motion-actor/LedgerEntry)
+    (:to :gftd-motion-actor/MotionClip)
+    (:foreign-key :gftd-motion-actor/entityId))
+
+  (relation :gftd-motion-actor/siblingSharesPattern
+    (:from :gftd-motion-actor/SiblingActor)
+    (:to :gftd-motion-actor/GovernorPolicy)
+    (:foreign-key :gftd-motion-actor/entityId))
+
+  (action :gftd-motion-actor/submit-generation-job
+    (:target :gftd-motion-actor/GenerationJob)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submit a new motion generation job to the murakumo fleet with persona-flavored gene pool constraints and token budget allocation."))
+
+  (action :gftd-motion-actor/approve-motion-clip
+    (:target :gftd-motion-actor/MotionClip)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a motion clip as approved by the AssetGovernor after persona-fit scoring, triggering a ledger entry."))
+
+  (action :gftd-motion-actor/reject-motion-clip
+    (:target :gftd-motion-actor/MotionClip)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Reject a motion clip that fails governor policy evaluation, recording the rejection in the append-only ledger."))
+
+  (action :gftd-motion-actor/register-governor-policy
+    (:target :gftd-motion-actor/GovernorPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new containment policy rule for the sealed-intelligence tournament, specifying enforcement level and kotoba expression."))
+
+  (action :gftd-motion-actor/register-sibling-actor
+    (:target :gftd-motion-actor/SiblingActor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new sibling actor in the multi-modality pipeline, linking its modality and ADR reference to the ontology."))
+
+)

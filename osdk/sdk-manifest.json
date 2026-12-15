@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-motion-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiMotion",
+  "ontologySha256": "d13ed3f33b5ef80241689256d259d521674dc4f10bb641782878919bc1a148b5",
+  "ontologyMetadataSha256": "a85eb8b44764799a4dcf6c9c2d0c15d6c62194d78ba43064b0c4634467ab257b",
+  "sdkTreeSha256": "9089cb98bfd44cc443e8a50c4d133e3fd2cfb9cbc9e97f9cf649c1383e1be796",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "16bd2ec32b47f7573025968b1ce5d12ea63c945dbca75a9f0a7e73c7a74c6e25"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "67017094ae2926f58c1bc56855d445be9c6baec64b4cc75100e8b0e029bab5ed"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "7b58a00866057a6c5a06c08f4a8389ee536867d6deb572565c722958edbc75eb"
+    },
+    {
+      "path": "sdk/ontology/actions/approveMotionClip.ts",
+      "sha256": "f427c99b5960c8e59a54539adf7d0e89663eb636c84750cf9d453141001680b9"
+    },
+    {
+      "path": "sdk/ontology/actions/registerGovernorPolicy.ts",
+      "sha256": "ed94062b80ded94f495867a84b2cb7c2cef5d091f7bf174224858fe88055f908"
+    },
+    {
+      "path": "sdk/ontology/actions/registerSiblingActor.ts",
+      "sha256": "d8a1f6e1ceec998d5c75e3c4bf37bab141367a75b44ffa7189e6828cd894b8c5"
+    },
+    {
+      "path": "sdk/ontology/actions/rejectMotionClip.ts",
+      "sha256": "ad5f7773fbfe5417d604cb8eab46a922b5570b764e38da274fe07aa96a53dbfe"
+    },
+    {
+      "path": "sdk/ontology/actions/submitGenerationJob.ts",
+      "sha256": "2b867603036716d3a678d8001be2156ec522866a9d4241307a84772457ef5499"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "97ac52c8e55946ef4aa7baf4900f2cd51bc86f04e0d52670f132f15a1163cba9"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "eaa035057404ee90dd1dab45b654a08da3b2550ce95deb6cf2487e5beef73c1a"
+    },
+    {
+      "path": "sdk/ontology/objects/GenerationJob.ts",
+      "sha256": "f8e1e6085a675664e2cfe0fb7a207a5a5f19516d38f13d9583899316b92bb22e"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorPolicy.ts",
+      "sha256": "a3b954cbfa339e136ba3e1adabda0c990de82497bf176583509eabe15d866be4"
+    },
+    {
+      "path": "sdk/ontology/objects/LedgerEntry.ts",
+      "sha256": "59283c73624b65c7af5876618545f7171bec7d1785ab66108d1517e32451d403"
+    },
+    {
+      "path": "sdk/ontology/objects/MotionClip.ts",
+      "sha256": "22c7e5b8a0e83cbf275f76fb03a0d703ceed4587fea62776784d85462482c74a"
+    },
+    {
+      "path": "sdk/ontology/objects/PersonaProfile.ts",
+      "sha256": "501751dbc384afe1ac65a46fa1b4117eaa8b3ed3216fde0ef24e68fed954d04e"
+    },
+    {
+      "path": "sdk/ontology/objects/SiblingActor.ts",
+      "sha256": "5b40e89a8c7a996ac70f9dab7b9d84e6e8c97b14f727892c05c9f2070855f8e5"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
