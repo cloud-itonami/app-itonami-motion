@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerGovernorPolicy {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -26,7 +32,7 @@ export namespace registerGovernorPolicy {
     enforcementLevel: {
       displayName: 'EnforcementLevel';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     entityId: {
@@ -50,25 +56,37 @@ export namespace registerGovernorPolicy {
     isActive: {
       displayName: 'IsActive';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    lastEvaluatedAt: {
-      displayName: 'LastEvaluatedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    policyId: {
-      displayName: 'PolicyId';
+    policyName: {
+      displayName: 'PolicyName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    ruleExpression: {
-      displayName: 'RuleExpression';
+    policyType: {
+      displayName: 'PolicyType';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    registeredAt: {
+      displayName: 'RegisteredAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,14 +104,16 @@ export namespace registerGovernorPolicy {
   };
 
   /**
-   * Register a new containment policy rule for the sealed-intelligence tournament, specifying enforcement level and kotoba expression.
+   * Register a new governance policy with the AssetGovernor to constrain motion generation admission or egress.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly enforcementLevel: ActionParam.PrimitiveType<'string'>;
+    readonly enforcementLevel?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -101,13 +121,17 @@ export namespace registerGovernorPolicy {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly lastEvaluatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly policyId: ActionParam.PrimitiveType<'string'>;
+    readonly policyName: ActionParam.PrimitiveType<'string'>;
 
-    readonly ruleExpression: ActionParam.PrimitiveType<'string'>;
+    readonly policyType: ActionParam.PrimitiveType<'string'>;
+
+    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace registerGovernorPolicy {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new containment policy rule for the sealed-intelligence tournament, specifying enforcement level and kotoba expression.
+     * Register a new governance policy with the AssetGovernor to constrain motion generation admission or egress.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerGovernorPolicy.Params,
@@ -132,29 +156,32 @@ export namespace registerGovernorPolicy {
 }
 
 /**
- * Register a new containment policy rule for the sealed-intelligence tournament, specifying enforcement level and kotoba expression.
+ * Register a new governance policy with the AssetGovernor to constrain motion generation admission or egress.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} enforcementLevel
+ * @param {ActionParam.PrimitiveType<"string">} [enforcementLevel]
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastEvaluatedAt]
- * @param {ActionParam.PrimitiveType<"string">} policyId
- * @param {ActionParam.PrimitiveType<"string">} ruleExpression
+ * @param {ActionParam.PrimitiveType<"boolean">} isActive
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} policyName
+ * @param {ActionParam.PrimitiveType<"string">} policyType
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerGovernorPolicy extends ActionDefinition<registerGovernorPolicy.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerGovernorPolicy';
-    description: 'Register a new containment policy rule for the sealed-intelligence tournament, specifying enforcement level and kotoba expression.';
+    description: 'Register a new governance policy with the AssetGovernor to constrain motion generation admission or egress.';
     displayName: 'Register Governor Policy';
     modifiedEntities: {
       GovernorPolicy: {

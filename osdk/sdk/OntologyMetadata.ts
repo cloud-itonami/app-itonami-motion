@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/gftd-motion-actor-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/itonami-motion-actor-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-motion-v1';
 /**

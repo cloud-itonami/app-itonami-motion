@@ -17,10 +17,16 @@ export namespace registerSiblingActor {
       nullable: false;
       type: 'string';
     };
-    adrReference: {
-      displayName: 'AdrReference';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    coordinationChannel: {
+      displayName: 'CoordinationChannel';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -65,11 +71,23 @@ export namespace registerSiblingActor {
       nullable: false;
       type: 'string';
     };
-    registeredAt: {
-      displayName: 'RegisteredAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    registrationTimestamp: {
+      displayName: 'RegistrationTimestamp';
+      multiplicity: false;
+      nullable: false;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +104,14 @@ export namespace registerSiblingActor {
   };
 
   /**
-   * Register a new sibling actor in the multi-modality pipeline, linking its modality and ADR reference to the ontology.
+   * Register a sibling actor in the gftdcojp network-isekai ecosystem for cross-modality coordination.
    */
   export interface Params {
     readonly actorName: ActionParam.PrimitiveType<'string'>;
 
-    readonly adrReference: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly coordinationChannel?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -107,7 +127,11 @@ export namespace registerSiblingActor {
 
     readonly modality: ActionParam.PrimitiveType<'string'>;
 
-    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly registrationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace registerSiblingActor {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new sibling actor in the multi-modality pipeline, linking its modality and ADR reference to the ontology.
+     * Register a sibling actor in the gftdcojp network-isekai ecosystem for cross-modality coordination.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerSiblingActor.Params,
@@ -132,14 +156,15 @@ export namespace registerSiblingActor {
 }
 
 /**
- * Register a new sibling actor in the multi-modality pipeline, linking its modality and ADR reference to the ontology.
+ * Register a sibling actor in the gftdcojp network-isekai ecosystem for cross-modality coordination.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} actorName
- * @param {ActionParam.PrimitiveType<"string">} adrReference
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [coordinationChannel]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
@@ -147,14 +172,16 @@ export namespace registerSiblingActor {
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
  * @param {ActionParam.PrimitiveType<"string">} modality
- * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} registrationTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerSiblingActor extends ActionDefinition<registerSiblingActor.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerSiblingActor';
-    description: 'Register a new sibling actor in the multi-modality pipeline, linking its modality and ADR reference to the ontology.';
+    description: 'Register a sibling actor in the gftdcojp network-isekai ecosystem for cross-modality coordination.';
     displayName: 'Register Sibling Actor';
     modifiedEntities: {
       SiblingActor: {

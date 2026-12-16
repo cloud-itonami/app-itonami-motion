@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GenerationJob } from './GenerationJob.js';
-import type { SiblingActor } from './SiblingActor.js';
+import type { MotionClip } from './MotionClip.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,6 +17,7 @@ import type {
 
 export namespace GovernorPolicy {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'enforcementLevel'
@@ -25,18 +25,25 @@ export namespace GovernorPolicy {
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'lastEvaluatedAt'
-    | 'policyId'
-    | 'ruleExpression'
+    | 'ontologyVerificationState'
+    | 'policyName'
+    | 'policyType'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governedJobs: GenerationJob.ObjectSet;
-    readonly sharedSibling: $SingleLinkAccessor<SiblingActor>;
+    readonly governedClip: $SingleLinkAccessor<MotionClip>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +89,33 @@ export namespace GovernorPolicy {
     /**
      *   property status: active
      *
-     *   display name: 'LastEvaluatedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastEvaluatedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyId'
+     *   display name: 'PolicyName'
      */
-    readonly policyId: $PropType['string'] | undefined;
+    readonly policyName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleExpression'
+     *   display name: 'PolicyType'
      */
-    readonly ruleExpression: $PropType['string'] | undefined;
+    readonly policyType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +158,7 @@ export interface GovernorPolicy extends $ObjectTypeDefinition {
     strictProps: GovernorPolicy.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GovernorPolicy';
-    description: 'A policy rule enforced by the AssetGovernor to contain sealed-intelligence outputs within governance boundaries.';
+    description: 'An independent governance policy registered with the AssetGovernor to constrain or permit motion generation actions.';
     displayName: 'Governor Policy';
     icon: {
       type: 'blueprint';
@@ -148,19 +167,24 @@ export interface GovernorPolicy extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governedJobs: $ObjectMetadata.Link<GenerationJob, true>;
-      sharedSibling: $ObjectMetadata.Link<SiblingActor, false>;
+      governedClip: $ObjectMetadata.Link<MotionClip, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +230,33 @@ export interface GovernorPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastEvaluatedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastEvaluatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyId'
+       *   display name: 'PolicyName'
        */
-      policyId: $PropertyDef<'string', 'nullable', 'single'>;
+      policyName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleExpression'
+       *   display name: 'PolicyType'
        */
-      ruleExpression: $PropertyDef<'string', 'nullable', 'single'>;
+      policyType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

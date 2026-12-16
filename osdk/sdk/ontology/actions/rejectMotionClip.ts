@@ -11,8 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace rejectMotionClip {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    clipId: {
-      displayName: 'ClipId';
+    approvalStatus: {
+      displayName: 'ApprovalStatus';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    clipTitle: {
+      displayName: 'ClipTitle';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -22,6 +34,12 @@ export namespace rejectMotionClip {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    durationSeconds: {
+      displayName: 'DurationSeconds';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,17 +59,11 @@ export namespace rejectMotionClip {
       nullable: false;
       type: 'string';
     };
-    generatedAt: {
-      displayName: 'GeneratedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    generationSeed: {
-      displayName: 'GenerationSeed';
+    generationTimestamp: {
+      displayName: 'GenerationTimestamp';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'timestamp';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -59,20 +71,20 @@ export namespace rejectMotionClip {
       nullable: false;
       type: 'string';
     };
-    isApproved: {
-      displayName: 'IsApproved';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    personaFitScore: {
-      displayName: 'PersonaFitScore';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
-    sourceAssetPath: {
-      displayName: 'SourceAssetPath';
+    sourcePersona: {
+      displayName: 'SourcePersona';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,12 +104,18 @@ export namespace rejectMotionClip {
   };
 
   /**
-   * Reject a motion clip that fails governor policy evaluation, recording the rejection in the append-only ledger.
+   * Reject a motion clip based on governor policy enforcement, recording the rejection in the append-only ledger.
    */
   export interface Params {
-    readonly clipId: ActionParam.PrimitiveType<'string'>;
+    readonly approvalStatus?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly clipTitle: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly durationSeconds?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,17 +123,15 @@ export namespace rejectMotionClip {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly generatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly generationSeed: ActionParam.PrimitiveType<'integer'>;
+    readonly generationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly personaFitScore?: ActionParam.PrimitiveType<'double'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sourceAssetPath: ActionParam.PrimitiveType<'string'>;
+    readonly sourcePersona: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace rejectMotionClip {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Reject a motion clip that fails governor policy evaluation, recording the rejection in the append-only ledger.
+     * Reject a motion clip based on governor policy enforcement, recording the rejection in the append-only ledger.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: rejectMotionClip.Params,
@@ -140,30 +156,32 @@ export namespace rejectMotionClip {
 }
 
 /**
- * Reject a motion clip that fails governor policy evaluation, recording the rejection in the append-only ledger.
+ * Reject a motion clip based on governor policy enforcement, recording the rejection in the append-only ledger.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} clipId
+ * @param {ActionParam.PrimitiveType<"string">} [approvalStatus]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} clipTitle
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"double">} [durationSeconds]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} [generatedAt]
- * @param {ActionParam.PrimitiveType<"integer">} generationSeed
+ * @param {ActionParam.PrimitiveType<"timestamp">} generationTimestamp
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
- * @param {ActionParam.PrimitiveType<"double">} [personaFitScore]
- * @param {ActionParam.PrimitiveType<"string">} sourceAssetPath
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sourcePersona
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface rejectMotionClip extends ActionDefinition<rejectMotionClip.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'rejectMotionClip';
-    description: 'Reject a motion clip that fails governor policy evaluation, recording the rejection in the append-only ledger.';
+    description: 'Reject a motion clip based on governor policy enforcement, recording the rejection in the append-only ledger.';
     displayName: 'Reject Motion Clip';
     modifiedEntities: {
       MotionClip: {

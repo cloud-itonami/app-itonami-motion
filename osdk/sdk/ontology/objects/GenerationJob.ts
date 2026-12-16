@@ -2,7 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { MotionClip } from './MotionClip.js';
-import type { GovernorPolicy } from './GovernorPolicy.js';
+import type { SiblingActor } from './SiblingActor.js';
+import type { PersonaProfile } from './PersonaProfile.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,13 +20,15 @@ import type {
 export namespace GenerationJob {
   export type PropertyKeys =
     | 'budgetTokens'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'jobId'
-    | 'leaseExpiry'
+    | 'jobPrompt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'retryCount'
     | 'status'
     | 'submittedAt'
@@ -33,8 +36,9 @@ export namespace GenerationJob {
     | 'validationDigest';
 
   export interface Links {
-    readonly governingPolicy: $SingleLinkAccessor<GovernorPolicy>;
-    readonly producedClips: MotionClip.ObjectSet;
+    readonly generatedClips: MotionClip.ObjectSet;
+    readonly personaProfiles: PersonaProfile.ObjectSet;
+    readonly siblingActors: SiblingActor.ObjectSet;
   }
 
   export interface Props {
@@ -44,6 +48,12 @@ export namespace GenerationJob {
      *   display name: 'BudgetTokens'
      */
     readonly budgetTokens: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,15 +87,21 @@ export namespace GenerationJob {
     /**
      *   property status: active
      *
-     *   display name: 'JobId'
+     *   display name: 'JobPrompt'
      */
-    readonly jobId: $PropType['string'] | undefined;
+    readonly jobPrompt: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LeaseExpiry'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly leaseExpiry: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +162,7 @@ export interface GenerationJob extends $ObjectTypeDefinition {
     strictProps: GenerationJob.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GenerationJob';
-    description: 'An async job submitted to the murakumo fleet for motion clip generation, tracked through the durable outer loop.';
+    description: 'An asynchronous job submitted to the murakumo fleet for motion clip generation, tracked through a durable outer loop.';
     displayName: 'Generation Job';
     icon: {
       type: 'blueprint';
@@ -155,14 +171,15 @@ export interface GenerationJob extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governingPolicy: $ObjectMetadata.Link<GovernorPolicy, false>;
-      producedClips: $ObjectMetadata.Link<MotionClip, true>;
+      generatedClips: $ObjectMetadata.Link<MotionClip, true>;
+      personaProfiles: $ObjectMetadata.Link<PersonaProfile, true>;
+      siblingActors: $ObjectMetadata.Link<SiblingActor, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -174,6 +191,12 @@ export interface GenerationJob extends $ObjectTypeDefinition {
        *   display name: 'BudgetTokens'
        */
       budgetTokens: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,15 +230,21 @@ export interface GenerationJob extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JobId'
+       *   display name: 'JobPrompt'
        */
-      jobId: $PropertyDef<'string', 'nullable', 'single'>;
+      jobPrompt: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LeaseExpiry'
+       *   display name: 'OntologyVerificationState'
        */
-      leaseExpiry: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -14,8 +14,14 @@ export namespace submitGenerationJob {
     budgetTokens: {
       displayName: 'BudgetTokens';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,17 +53,23 @@ export namespace submitGenerationJob {
       nullable: false;
       type: 'string';
     };
-    jobId: {
-      displayName: 'JobId';
+    jobPrompt: {
+      displayName: 'JobPrompt';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    leaseExpiry: {
-      displayName: 'LeaseExpiry';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     retryCount: {
       displayName: 'RetryCount';
@@ -74,7 +86,7 @@ export namespace submitGenerationJob {
     submittedAt: {
       displayName: 'SubmittedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
     updatedAt: {
@@ -92,10 +104,12 @@ export namespace submitGenerationJob {
   };
 
   /**
-   * Submit a new motion generation job to the murakumo fleet with persona-flavored gene pool constraints and token budget allocation.
+   * Submit a new generation job to the murakumo fleet with persona-driven choreographic intent and budget allocation.
    */
   export interface Params {
-    readonly budgetTokens: ActionParam.PrimitiveType<'integer'>;
+    readonly budgetTokens?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -107,15 +121,17 @@ export namespace submitGenerationJob {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly jobId: ActionParam.PrimitiveType<'string'>;
+    readonly jobPrompt: ActionParam.PrimitiveType<'string'>;
 
-    readonly leaseExpiry?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly retryCount?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly status: ActionParam.PrimitiveType<'string'>;
 
-    readonly submittedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly submittedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace submitGenerationJob {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Submit a new motion generation job to the murakumo fleet with persona-flavored gene pool constraints and token budget allocation.
+     * Submit a new generation job to the murakumo fleet with persona-driven choreographic intent and budget allocation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: submitGenerationJob.Params,
@@ -140,30 +156,32 @@ export namespace submitGenerationJob {
 }
 
 /**
- * Submit a new motion generation job to the murakumo fleet with persona-flavored gene pool constraints and token budget allocation.
+ * Submit a new generation job to the murakumo fleet with persona-driven choreographic intent and budget allocation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} budgetTokens
+ * @param {ActionParam.PrimitiveType<"integer">} [budgetTokens]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} jobId
- * @param {ActionParam.PrimitiveType<"timestamp">} [leaseExpiry]
+ * @param {ActionParam.PrimitiveType<"string">} jobPrompt
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} [retryCount]
  * @param {ActionParam.PrimitiveType<"string">} status
- * @param {ActionParam.PrimitiveType<"timestamp">} [submittedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} submittedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface submitGenerationJob extends ActionDefinition<submitGenerationJob.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'submitGenerationJob';
-    description: 'Submit a new motion generation job to the murakumo fleet with persona-flavored gene pool constraints and token budget allocation.';
+    description: 'Submit a new generation job to the murakumo fleet with persona-driven choreographic intent and budget allocation.';
     displayName: 'Submit Generation Job';
     modifiedEntities: {
       GenerationJob: {
