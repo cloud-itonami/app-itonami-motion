@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GovernorPolicy } from './GovernorPolicy.js';
+import type { GenerationJob } from './GenerationJob.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,7 +18,8 @@ import type {
 export namespace SiblingActor {
   export type PropertyKeys =
     | 'actorName'
-    | 'adrReference'
+    | 'canonicalTargetId'
+    | 'coordinationChannel'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -26,12 +27,14 @@ export namespace SiblingActor {
     | 'governanceStatus'
     | 'isActive'
     | 'modality'
-    | 'registeredAt'
+    | 'ontologyVerificationState'
+    | 'registrationTimestamp'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sharedPolicies: GovernorPolicy.ObjectSet;
+    readonly coordinatingJob: $SingleLinkAccessor<GenerationJob>;
   }
 
   export interface Props {
@@ -44,9 +47,15 @@ export namespace SiblingActor {
     /**
      *   property status: active
      *
-     *   display name: 'AdrReference'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly adrReference: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CoordinationChannel'
+     */
+    readonly coordinationChannel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +101,21 @@ export namespace SiblingActor {
     /**
      *   property status: active
      *
-     *   display name: 'RegisteredAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly registeredAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegistrationTimestamp'
+     */
+    readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface SiblingActor extends $ObjectTypeDefinition {
     strictProps: SiblingActor.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SiblingActor';
-    description: 'A peer actor in the gftdcojp multi-modality asset pipeline (e.g. gftd-illust-actor, gftd-audio-actor) that shares the containment pattern.';
+    description: 'A registered sibling actor in the gftdcojp network-isekai ecosystem that can coordinate with the motion actor.';
     displayName: 'Sibling Actor';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface SiblingActor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sharedPolicies: $ObjectMetadata.Link<GovernorPolicy, true>;
+      coordinatingJob: $ObjectMetadata.Link<GenerationJob, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,9 +188,15 @@ export interface SiblingActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AdrReference'
+       *   display name: 'CanonicalTargetId'
        */
-      adrReference: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CoordinationChannel'
+       */
+      coordinationChannel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +242,21 @@ export interface SiblingActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RegisteredAt'
+       *   display name: 'OntologyVerificationState'
        */
-      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegistrationTimestamp'
+       */
+      registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -18,20 +18,23 @@ import type {
 export namespace LedgerEntry {
   export type PropertyKeys =
     | 'actorIdentity'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'digestHash'
     | 'egressPermitted'
     | 'entityId'
-    | 'entryId'
+    | 'eventTimestamp'
     | 'eventType'
     | 'executionMode'
     | 'governanceStatus'
-    | 'payloadHash'
-    | 'recordedAt'
+    | 'immutable'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly recordedClips: MotionClip.ObjectSet;
+    readonly recordedClip: $SingleLinkAccessor<MotionClip>;
   }
 
   export interface Props {
@@ -44,9 +47,21 @@ export namespace LedgerEntry {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DigestHash'
+     */
+    readonly digestHash: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,9 +77,9 @@ export namespace LedgerEntry {
     /**
      *   property status: active
      *
-     *   display name: 'EntryId'
+     *   display name: 'EventTimestamp'
      */
-    readonly entryId: $PropType['string'] | undefined;
+    readonly eventTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +101,21 @@ export namespace LedgerEntry {
     /**
      *   property status: active
      *
-     *   display name: 'PayloadHash'
+     *   display name: 'Immutable'
      */
-    readonly payloadHash: $PropType['string'] | undefined;
+    readonly immutable: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly recordedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface LedgerEntry extends $ObjectTypeDefinition {
     strictProps: LedgerEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'LedgerEntry';
-    description: 'An append-only record in the governance ledger capturing decisions, approvals, and state transitions.';
+    description: 'An append-only record in the sealed intelligence ledger capturing governance decisions and generation outcomes.';
     displayName: 'Ledger Entry';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface LedgerEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      recordedClips: $ObjectMetadata.Link<MotionClip, true>;
+      recordedClip: $ObjectMetadata.Link<MotionClip, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,9 +188,21 @@ export interface LedgerEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DigestHash'
+       */
+      digestHash: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,9 +218,9 @@ export interface LedgerEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntryId'
+       *   display name: 'EventTimestamp'
        */
-      entryId: $PropertyDef<'string', 'nullable', 'single'>;
+      eventTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +242,21 @@ export interface LedgerEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PayloadHash'
+       *   display name: 'Immutable'
        */
-      payloadHash: $PropertyDef<'string', 'nullable', 'single'>;
+      immutable: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      recordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

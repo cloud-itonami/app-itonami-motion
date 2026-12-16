@@ -1,9 +1,11 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PersonaProfile } from './PersonaProfile.js';
 import type { GenerationJob } from './GenerationJob.js';
+import type { GovernorPolicy } from './GovernorPolicy.js';
 import type { LedgerEntry } from './LedgerEntry.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,39 +21,61 @@ import type {
 
 export namespace MotionClip {
   export type PropertyKeys =
-    | 'clipId'
+    | 'approvalStatus'
+    | 'canonicalTargetId'
+    | 'clipTitle'
     | 'createdAt'
+    | 'durationSeconds'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'generatedAt'
-    | 'generationSeed'
+    | 'generationTimestamp'
     | 'governanceStatus'
-    | 'isApproved'
-    | 'personaFitScore'
-    | 'sourceAssetPath'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourcePersona'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly guidingPersona: $SingleLinkAccessor<PersonaProfile>;
-    readonly producingJob: $SingleLinkAccessor<GenerationJob>;
-    readonly recordingEntry: $SingleLinkAccessor<LedgerEntry>;
+    readonly applicablePolicies: GovernorPolicy.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly ledgerEntries: LedgerEntry.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly sourceJob: $SingleLinkAccessor<GenerationJob>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ClipId'
+     *   display name: 'ApprovalStatus'
      */
-    readonly clipId: $PropType['string'] | undefined;
+    readonly approvalStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClipTitle'
+     */
+    readonly clipTitle: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DurationSeconds'
+     */
+    readonly durationSeconds: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -73,15 +97,9 @@ export namespace MotionClip {
     /**
      *   property status: active
      *
-     *   display name: 'GeneratedAt'
+     *   display name: 'GenerationTimestamp'
      */
-    readonly generatedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GenerationSeed'
-     */
-    readonly generationSeed: $PropType['integer'] | undefined;
+    readonly generationTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -91,21 +109,21 @@ export namespace MotionClip {
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PersonaFitScore'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly personaFitScore: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceAssetPath'
+     *   display name: 'SourcePersona'
      */
-    readonly sourceAssetPath: $PropType['string'] | undefined;
+    readonly sourcePersona: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,7 +166,7 @@ export interface MotionClip extends $ObjectTypeDefinition {
     strictProps: MotionClip.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MotionClip';
-    description: 'A generated motion clip artifact produced by the murakumo fleet, evaluated against persona-fit criteria.';
+    description: 'A generated motion clip artifact produced by the murakumo fleet, subject to governor approval and ledger recording.';
     displayName: 'Motion Clip';
     icon: {
       type: 'blueprint';
@@ -157,15 +175,17 @@ export interface MotionClip extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      guidingPersona: $ObjectMetadata.Link<PersonaProfile, false>;
-      producingJob: $ObjectMetadata.Link<GenerationJob, false>;
-      recordingEntry: $ObjectMetadata.Link<LedgerEntry, false>;
+      applicablePolicies: $ObjectMetadata.Link<GovernorPolicy, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      ledgerEntries: $ObjectMetadata.Link<LedgerEntry, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      sourceJob: $ObjectMetadata.Link<GenerationJob, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -174,15 +194,33 @@ export interface MotionClip extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ClipId'
+       *   display name: 'ApprovalStatus'
        */
-      clipId: $PropertyDef<'string', 'nullable', 'single'>;
+      approvalStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClipTitle'
+       */
+      clipTitle: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DurationSeconds'
+       */
+      durationSeconds: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,15 +242,9 @@ export interface MotionClip extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GeneratedAt'
+       *   display name: 'GenerationTimestamp'
        */
-      generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GenerationSeed'
-       */
-      generationSeed: $PropertyDef<'integer', 'nullable', 'single'>;
+      generationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,21 +254,21 @@ export interface MotionClip extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'OntologyVerificationState'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PersonaFitScore'
+       *   display name: 'RepositoryAnchorId'
        */
-      personaFitScore: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceAssetPath'
+       *   display name: 'SourcePersona'
        */
-      sourceAssetPath: $PropertyDef<'string', 'nullable', 'single'>;
+      sourcePersona: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

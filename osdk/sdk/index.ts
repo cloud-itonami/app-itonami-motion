@@ -1,4 +1,5 @@
 export {
+  appendLedgerEntry,
   approveMotionClip,
   registerGovernorPolicy,
   registerSiblingActor,
@@ -12,9 +13,11 @@ export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   GenerationJob,
+  RepositoryAnchor,
   GovernorPolicy,
   LedgerEntry,
   MotionClip,
+  SekaiShushuDomain,
   PersonaProfile,
   SiblingActor,
 } from './ontology/objects.js';

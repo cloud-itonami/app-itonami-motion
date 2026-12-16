@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MotionClip } from './MotionClip.js';
+import type { GenerationJob } from './GenerationJob.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,35 +17,44 @@ import type {
 
 export namespace PersonaProfile {
   export type PropertyKeys =
-    | 'aestheticPriority'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'creativeDirective'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
+    | 'ontologyVerificationState'
     | 'personaName'
     | 'personaRole'
+    | 'priorityWeight'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly guidedClips: MotionClip.ObjectSet;
+    readonly drivingJob: $SingleLinkAccessor<GenerationJob>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AestheticPriority'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly aestheticPriority: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreativeDirective'
+     */
+    readonly creativeDirective: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,9 +82,9 @@ export namespace PersonaProfile {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,6 +97,18 @@ export namespace PersonaProfile {
      *   display name: 'PersonaRole'
      */
     readonly personaRole: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PriorityWeight'
+     */
+    readonly priorityWeight: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface PersonaProfile extends $ObjectTypeDefinition {
     strictProps: PersonaProfile.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PersonaProfile';
-    description: 'A persona definition (e.g. Mai the choreographer) that constrains generation style, aesthetic priorities, and evaluation criteria for motion clips.';
+    description: 'A persona definition used to drive choreographic intent and creative direction for motion generation.';
     displayName: 'Persona Profile';
     icon: {
       type: 'blueprint';
@@ -139,13 +160,13 @@ export interface PersonaProfile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      guidedClips: $ObjectMetadata.Link<MotionClip, true>;
+      drivingJob: $ObjectMetadata.Link<GenerationJob, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,15 +175,21 @@ export interface PersonaProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AestheticPriority'
+       *   display name: 'CanonicalTargetId'
        */
-      aestheticPriority: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreativeDirective'
+       */
+      creativeDirective: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,9 +217,9 @@ export interface PersonaProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,6 +232,18 @@ export interface PersonaProfile extends $ObjectTypeDefinition {
        *   display name: 'PersonaRole'
        */
       personaRole: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PriorityWeight'
+       */
+      priorityWeight: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

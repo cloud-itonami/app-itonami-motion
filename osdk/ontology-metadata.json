@@ -1,8 +1,202 @@
 {
   "actionTypes": {
+    "append-ledger-entry": {
+      "apiName": "append-ledger-entry",
+      "description": "Append a new immutable entry to the sealed intelligence ledger for audit and governance traceability.",
+      "displayName": "Append Ledger Entry",
+      "operations": [
+        {
+          "objectTypeApiName": "LedgerEntry",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "actorIdentity": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ActorIdentity",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "digestHash": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DigestHash",
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "eventTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EventTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "eventType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EventType",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "immutable": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Immutable",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.append-ledger-entry",
+      "status": "ACTIVE"
+    },
     "approve-motion-clip": {
       "apiName": "approve-motion-clip",
-      "description": "Mark a motion clip as approved by the AssetGovernor after persona-fit scoring, triggering a ledger entry.",
+      "description": "Approve a motion clip after governor validation, transitioning its approval status and appending a ledger entry.",
       "displayName": "Approve Motion Clip",
       "operations": [
         {
@@ -11,12 +205,30 @@
         }
       ],
       "parameters": {
-        "clipId": {
+        "approvalStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ClipId",
+          "displayName": "ApprovalStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "clipTitle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClipTitle",
           "required": true,
           "typeClasses": []
         },
@@ -27,6 +239,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "durationSeconds": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "DurationSeconds",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -74,21 +295,12 @@
             }
           }
         },
-        "generatedAt": {
+        "generationTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "GeneratedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "generationSeed": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "GenerationSeed",
+          "displayName": "GenerationTimestamp",
           "required": true,
           "typeClasses": []
         },
@@ -127,30 +339,30 @@
             }
           }
         },
-        "isApproved": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsApproved",
-          "required": false,
-          "typeClasses": []
-        },
-        "personaFitScore": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "PersonaFitScore",
-          "required": false,
-          "typeClasses": []
-        },
-        "sourceAssetPath": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceAssetPath",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourcePersona": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourcePersona",
           "required": true,
           "typeClasses": []
         },
@@ -178,7 +390,7 @@
     },
     "register-governor-policy": {
       "apiName": "register-governor-policy",
-      "description": "Register a new containment policy rule for the sealed-intelligence tournament, specifying enforcement level and kotoba expression.",
+      "description": "Register a new governance policy with the AssetGovernor to constrain motion generation admission or egress.",
       "displayName": "Register Governor Policy",
       "operations": [
         {
@@ -187,6 +399,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -211,7 +432,7 @@
           },
           "description": "",
           "displayName": "EnforcementLevel",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "entityId": {
@@ -291,34 +512,52 @@
           },
           "description": "",
           "displayName": "IsActive",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "lastEvaluatedAt": {
+        "policyName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PolicyName",
+          "required": true,
+          "typeClasses": []
+        },
+        "policyType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PolicyType",
+          "required": true,
+          "typeClasses": []
+        },
+        "registeredAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastEvaluatedAt",
+          "displayName": "RegisteredAt",
           "required": false,
           "typeClasses": []
         },
-        "policyId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PolicyId",
-          "required": true,
-          "typeClasses": []
-        },
-        "ruleExpression": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RuleExpression",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -345,7 +584,7 @@
     },
     "register-sibling-actor": {
       "apiName": "register-sibling-actor",
-      "description": "Register a new sibling actor in the multi-modality pipeline, linking its modality and ADR reference to the ontology.",
+      "description": "Register a sibling actor in the gftdcojp network-isekai ecosystem for cross-modality coordination.",
       "displayName": "Register Sibling Actor",
       "operations": [
         {
@@ -363,13 +602,22 @@
           "required": true,
           "typeClasses": []
         },
-        "adrReference": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AdrReference",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "coordinationChannel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CoordinationChannel",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -479,12 +727,30 @@
           "required": true,
           "typeClasses": []
         },
-        "registeredAt": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registrationTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "RegisteredAt",
+          "displayName": "RegistrationTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -512,7 +778,7 @@
     },
     "reject-motion-clip": {
       "apiName": "reject-motion-clip",
-      "description": "Reject a motion clip that fails governor policy evaluation, recording the rejection in the append-only ledger.",
+      "description": "Reject a motion clip based on governor policy enforcement, recording the rejection in the append-only ledger.",
       "displayName": "Reject Motion Clip",
       "operations": [
         {
@@ -521,12 +787,30 @@
         }
       ],
       "parameters": {
-        "clipId": {
+        "approvalStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ClipId",
+          "displayName": "ApprovalStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "clipTitle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClipTitle",
           "required": true,
           "typeClasses": []
         },
@@ -537,6 +821,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "durationSeconds": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "DurationSeconds",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -584,21 +877,12 @@
             }
           }
         },
-        "generatedAt": {
+        "generationTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "GeneratedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "generationSeed": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "GenerationSeed",
+          "displayName": "GenerationTimestamp",
           "required": true,
           "typeClasses": []
         },
@@ -637,30 +921,30 @@
             }
           }
         },
-        "isApproved": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsApproved",
-          "required": false,
-          "typeClasses": []
-        },
-        "personaFitScore": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "PersonaFitScore",
-          "required": false,
-          "typeClasses": []
-        },
-        "sourceAssetPath": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceAssetPath",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourcePersona": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourcePersona",
           "required": true,
           "typeClasses": []
         },
@@ -688,7 +972,7 @@
     },
     "submit-generation-job": {
       "apiName": "submit-generation-job",
-      "description": "Submit a new motion generation job to the murakumo fleet with persona-flavored gene pool constraints and token budget allocation.",
+      "description": "Submit a new generation job to the murakumo fleet with persona-driven choreographic intent and budget allocation.",
       "displayName": "Submit Generation Job",
       "operations": [
         {
@@ -703,7 +987,16 @@
           },
           "description": "",
           "displayName": "BudgetTokens",
-          "required": true,
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -795,21 +1088,30 @@
             }
           }
         },
-        "jobId": {
+        "jobPrompt": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "JobId",
+          "displayName": "JobPrompt",
           "required": true,
           "typeClasses": []
         },
-        "leaseExpiry": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LeaseExpiry",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -837,7 +1139,7 @@
           },
           "description": "",
           "displayName": "SubmittedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -865,117 +1167,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-motion under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "GenerationJob": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -984,20 +1278,27 @@
       },
       "linkTypes": [
         {
-          "apiName": "producedClips",
+          "apiName": "generatedClips",
           "cardinality": "MANY",
-          "displayName": "producedClips",
-          "linkTypeRid": "ri.GenerationJob.job-produces-clip.MotionClip",
+          "displayName": "generatedClips",
+          "linkTypeRid": "ri.GenerationJob.generates-motion-clip.MotionClip",
           "objectTypeApiName": "MotionClip",
           "status": "ACTIVE"
         },
         {
-          "apiName": "governingPolicy",
-          "cardinality": "ONE",
-          "displayName": "governingPolicy",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.GovernorPolicy.policy-governs-job.GenerationJob",
-          "objectTypeApiName": "GovernorPolicy",
+          "apiName": "siblingActors",
+          "cardinality": "MANY",
+          "displayName": "siblingActors",
+          "linkTypeRid": "ri.GenerationJob.coordinates-with-sibling.SiblingActor",
+          "objectTypeApiName": "SiblingActor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "personaProfiles",
+          "cardinality": "MANY",
+          "displayName": "personaProfiles",
+          "linkTypeRid": "ri.GenerationJob.driven-by-persona.PersonaProfile",
+          "objectTypeApiName": "PersonaProfile",
           "status": "ACTIVE"
         }
       ],
@@ -1005,7 +1306,7 @@
         "aliases": [],
         "apiName": "GenerationJob",
         "datasources": [],
-        "description": "An async job submitted to the murakumo fleet for motion clip generation, tracked through the durable outer loop.",
+        "description": "An asynchronous job submitted to the murakumo fleet for motion clip generation, tracked through a durable outer loop.",
         "displayName": "Generation Job",
         "icon": {
           "color": "#2D72D2",
@@ -1021,6 +1322,18 @@
             },
             "displayName": "BudgetTokens",
             "rid": "ri.GenerationJob.budgetTokens",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GenerationJob.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1087,24 +1400,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jobId": {
+          "jobPrompt": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "JobId",
-            "rid": "ri.GenerationJob.jobId",
+            "displayName": "JobPrompt",
+            "rid": "ri.GenerationJob.jobPrompt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "leaseExpiry": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LeaseExpiry",
-            "rid": "ri.GenerationJob.leaseExpiry",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GenerationJob.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GenerationJob.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1181,7 +1506,7 @@
     "GovernorPolicy": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1190,20 +1515,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "governedJobs",
-          "cardinality": "MANY",
-          "displayName": "governedJobs",
-          "linkTypeRid": "ri.GovernorPolicy.policy-governs-job.GenerationJob",
-          "objectTypeApiName": "GenerationJob",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "sharedSibling",
+          "apiName": "governedClip",
           "cardinality": "ONE",
-          "displayName": "sharedSibling",
+          "displayName": "governedClip",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SiblingActor.sibling-shares-pattern.GovernorPolicy",
-          "objectTypeApiName": "SiblingActor",
+          "linkTypeRid": "ri.MotionClip.governed-by-policy.GovernorPolicy",
+          "objectTypeApiName": "MotionClip",
           "status": "ACTIVE"
         }
       ],
@@ -1211,7 +1528,7 @@
         "aliases": [],
         "apiName": "GovernorPolicy",
         "datasources": [],
-        "description": "A policy rule enforced by the AssetGovernor to contain sealed-intelligence outputs within governance boundaries.",
+        "description": "An independent governance policy registered with the AssetGovernor to constrain or permit motion generation actions.",
         "displayName": "Governor Policy",
         "icon": {
           "color": "#2D72D2",
@@ -1221,6 +1538,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GovernorPolicy.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1305,36 +1634,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastEvaluatedAt": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GovernorPolicy.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "policyName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PolicyName",
+            "rid": "ri.GovernorPolicy.policyName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "policyType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PolicyType",
+            "rid": "ri.GovernorPolicy.policyType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastEvaluatedAt",
-            "rid": "ri.GovernorPolicy.lastEvaluatedAt",
+            "displayName": "RegisteredAt",
+            "rid": "ri.GovernorPolicy.registeredAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "policyId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PolicyId",
-            "rid": "ri.GovernorPolicy.policyId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "ruleExpression": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "RuleExpression",
-            "rid": "ri.GovernorPolicy.ruleExpression",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GovernorPolicy.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1375,7 +1728,7 @@
     "LedgerEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1384,10 +1737,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "recordedClips",
-          "cardinality": "MANY",
-          "displayName": "recordedClips",
-          "linkTypeRid": "ri.LedgerEntry.ledger-records-entry.MotionClip",
+          "apiName": "recordedClip",
+          "cardinality": "ONE",
+          "displayName": "recordedClip",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.MotionClip.recorded-in-ledger.LedgerEntry",
           "objectTypeApiName": "MotionClip",
           "status": "ACTIVE"
         }
@@ -1396,7 +1750,7 @@
         "aliases": [],
         "apiName": "LedgerEntry",
         "datasources": [],
-        "description": "An append-only record in the governance ledger capturing decisions, approvals, and state transitions.",
+        "description": "An append-only record in the sealed intelligence ledger capturing governance decisions and generation outcomes.",
         "displayName": "Ledger Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1418,12 +1772,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LedgerEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.LedgerEntry.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "digestHash": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DigestHash",
+            "rid": "ri.LedgerEntry.digestHash",
             "status": {
               "type": "active"
             },
@@ -1454,12 +1832,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entryId": {
+          "eventTimestamp": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "EntryId",
-            "rid": "ri.LedgerEntry.entryId",
+            "displayName": "EventTimestamp",
+            "rid": "ri.LedgerEntry.eventTimestamp",
             "status": {
               "type": "active"
             },
@@ -1502,24 +1880,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "payloadHash": {
+          "immutable": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "PayloadHash",
-            "rid": "ri.LedgerEntry.payloadHash",
+            "displayName": "Immutable",
+            "rid": "ri.LedgerEntry.immutable",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "recordedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "RecordedAt",
-            "rid": "ri.LedgerEntry.recordedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LedgerEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LedgerEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1560,7 +1950,7 @@
     "MotionClip": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1569,30 +1959,46 @@
       },
       "linkTypes": [
         {
-          "apiName": "guidingPersona",
+          "apiName": "sourceJob",
           "cardinality": "ONE",
-          "displayName": "guidingPersona",
+          "displayName": "sourceJob",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PersonaProfile.persona-guides-clip.MotionClip",
-          "objectTypeApiName": "PersonaProfile",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "producingJob",
-          "cardinality": "ONE",
-          "displayName": "producingJob",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.GenerationJob.job-produces-clip.MotionClip",
+          "linkTypeRid": "ri.GenerationJob.generates-motion-clip.MotionClip",
           "objectTypeApiName": "GenerationJob",
           "status": "ACTIVE"
         },
         {
-          "apiName": "recordingEntry",
-          "cardinality": "ONE",
-          "displayName": "recordingEntry",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.LedgerEntry.ledger-records-entry.MotionClip",
+          "apiName": "applicablePolicies",
+          "cardinality": "MANY",
+          "displayName": "applicablePolicies",
+          "linkTypeRid": "ri.MotionClip.governed-by-policy.GovernorPolicy",
+          "objectTypeApiName": "GovernorPolicy",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "ledgerEntries",
+          "cardinality": "MANY",
+          "displayName": "ledgerEntries",
+          "linkTypeRid": "ri.MotionClip.recorded-in-ledger.LedgerEntry",
           "objectTypeApiName": "LedgerEntry",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-motion-actor-to-repository-anchor.MotionClip",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-motion-actor-to-canonical-parent.MotionClip",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1600,7 +2006,7 @@
         "aliases": [],
         "apiName": "MotionClip",
         "datasources": [],
-        "description": "A generated motion clip artifact produced by the murakumo fleet, evaluated against persona-fit criteria.",
+        "description": "A generated motion clip artifact produced by the murakumo fleet, subject to governor approval and ledger recording.",
         "displayName": "Motion Clip",
         "icon": {
           "color": "#2D72D2",
@@ -1610,12 +2016,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "clipId": {
+          "approvalStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ClipId",
-            "rid": "ri.MotionClip.clipId",
+            "displayName": "ApprovalStatus",
+            "rid": "ri.MotionClip.approvalStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MotionClip.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "clipTitle": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ClipTitle",
+            "rid": "ri.MotionClip.clipTitle",
             "status": {
               "type": "active"
             },
@@ -1628,6 +2058,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.MotionClip.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "durationSeconds": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "DurationSeconds",
+            "rid": "ri.MotionClip.durationSeconds",
             "status": {
               "type": "active"
             },
@@ -1670,24 +2112,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "generatedAt": {
+          "generationTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "GeneratedAt",
-            "rid": "ri.MotionClip.generatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "generationSeed": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "GenerationSeed",
-            "rid": "ri.MotionClip.generationSeed",
+            "displayName": "GenerationTimestamp",
+            "rid": "ri.MotionClip.generationTimestamp",
             "status": {
               "type": "active"
             },
@@ -1706,36 +2136,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isApproved": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsApproved",
-            "rid": "ri.MotionClip.isApproved",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "personaFitScore": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "PersonaFitScore",
-            "rid": "ri.MotionClip.personaFitScore",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sourceAssetPath": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceAssetPath",
-            "rid": "ri.MotionClip.sourceAssetPath",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MotionClip.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MotionClip.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourcePersona": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourcePersona",
+            "rid": "ri.MotionClip.sourcePersona",
             "status": {
               "type": "active"
             },
@@ -1776,7 +2206,7 @@
     "PersonaProfile": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1785,11 +2215,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "guidedClips",
-          "cardinality": "MANY",
-          "displayName": "guidedClips",
-          "linkTypeRid": "ri.PersonaProfile.persona-guides-clip.MotionClip",
-          "objectTypeApiName": "MotionClip",
+          "apiName": "drivingJob",
+          "cardinality": "ONE",
+          "displayName": "drivingJob",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.GenerationJob.driven-by-persona.PersonaProfile",
+          "objectTypeApiName": "GenerationJob",
           "status": "ACTIVE"
         }
       ],
@@ -1797,7 +2228,7 @@
         "aliases": [],
         "apiName": "PersonaProfile",
         "datasources": [],
-        "description": "A persona definition (e.g. Mai the choreographer) that constrains generation style, aesthetic priorities, and evaluation criteria for motion clips.",
+        "description": "A persona definition used to drive choreographic intent and creative direction for motion generation.",
         "displayName": "Persona Profile",
         "icon": {
           "color": "#2D72D2",
@@ -1807,12 +2238,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "aestheticPriority": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AestheticPriority",
-            "rid": "ri.PersonaProfile.aestheticPriority",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PersonaProfile.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1825,6 +2256,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.PersonaProfile.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "creativeDirective": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CreativeDirective",
+            "rid": "ri.PersonaProfile.creativeDirective",
             "status": {
               "type": "active"
             },
@@ -1879,12 +2322,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsActive",
-            "rid": "ri.PersonaProfile.isActive",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PersonaProfile.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1909,6 +2352,30 @@
             },
             "displayName": "PersonaRole",
             "rid": "ri.PersonaProfile.personaRole",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "priorityWeight": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "PriorityWeight",
+            "rid": "ri.PersonaProfile.priorityWeight",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PersonaProfile.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1949,7 +2416,7 @@
     "SiblingActor": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1958,11 +2425,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "sharedPolicies",
-          "cardinality": "MANY",
-          "displayName": "sharedPolicies",
-          "linkTypeRid": "ri.SiblingActor.sibling-shares-pattern.GovernorPolicy",
-          "objectTypeApiName": "GovernorPolicy",
+          "apiName": "coordinatingJob",
+          "cardinality": "ONE",
+          "displayName": "coordinatingJob",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.GenerationJob.coordinates-with-sibling.SiblingActor",
+          "objectTypeApiName": "GenerationJob",
           "status": "ACTIVE"
         }
       ],
@@ -1970,7 +2438,7 @@
         "aliases": [],
         "apiName": "SiblingActor",
         "datasources": [],
-        "description": "A peer actor in the gftdcojp multi-modality asset pipeline (e.g. gftd-illust-actor, gftd-audio-actor) that shares the containment pattern.",
+        "description": "A registered sibling actor in the gftdcojp network-isekai ecosystem that can coordinate with the motion actor.",
         "displayName": "Sibling Actor",
         "icon": {
           "color": "#2D72D2",
@@ -1992,12 +2460,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "adrReference": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AdrReference",
-            "rid": "ri.SiblingActor.adrReference",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SiblingActor.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "coordinationChannel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CoordinationChannel",
+            "rid": "ri.SiblingActor.coordinationChannel",
             "status": {
               "type": "active"
             },
@@ -2088,12 +2568,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registeredAt": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SiblingActor.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registrationTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "RegisteredAt",
-            "rid": "ri.SiblingActor.registeredAt",
+            "displayName": "RegistrationTimestamp",
+            "rid": "ri.SiblingActor.registrationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SiblingActor.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2130,54 +2634,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiMotionActorGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "itonamiMotionActorGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-motion-actor-to-repository-anchor.MotionClip",
+          "objectTypeApiName": "MotionClip",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiMotionActorDomainItems",
+          "cardinality": "MANY",
+          "displayName": "itonamiMotionActorDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-motion-actor-to-canonical-parent.MotionClip",
+          "objectTypeApiName": "MotionClip",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiMotion",
-    "description": "Ontology for the gftd-motion-actor pipeline: persona-driven motion clip generation via sealed-intelligence tournament, murakumo async fleet submission, governor containment, and append-only ledger gov",
-    "displayName": "Motion Generation Ontology",
+    "description": "Governed ontology for the gftd-motion-actor pipeline: persona-driven motion clip generation, governor policy enforcement, sibling actor coordination, and append-only ledger tracking.",
+    "displayName": "Itonami Motion Actor Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-motion-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
